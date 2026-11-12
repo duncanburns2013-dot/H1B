@@ -693,6 +693,25 @@ body { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; background:
 /* ===== RESPONSIVE ===== */
 .card,.grid>*{min-width:0}.card .cw{max-width:100%;overflow:hidden}
 @media (max-width: 900px) {
+  /* The ghost-text watermark is authored as left/right PAIRS sharing one `top`:
+     INFOSYS+COGNIZANT at 32%, TCS+WIPRO at 48%, TECH MAHINDRA+HCL at 62%, and so
+     on. Each line is white-space:nowrap at 3.5-5.5rem, so below ~900px neither
+     half of a pair fits in its side and the two land on top of each other. The
+     layer is only invisible while it does NOT overlap itself: at 4.5% opacity a
+     single copy is texture, but two stacked copies compound into legible mush,
+     which is what shows up on a phone. Measured at 375px: INFOSYS and COGNIZANT
+     both at y=260, COGNIZANT starting at x=-11, TECH MAHINDRA 486px wide in a
+     375px viewport.
+     Items alternate left, right, left, right... so nth-of-type(even) is exactly
+     the right-hand half of every pair. Dropping those leaves six names on six
+     distinct tops, which cannot collide, and the remaining text is sized to the
+     viewport so no single line overflows either. */
+  .ghost-text:nth-of-type(even) { display: none; }
+  .ghost-text {
+    font-size: clamp(1.5rem, 7vw, 2.8rem) !important;
+    letter-spacing: 2px; left: 4%; right: auto;
+    max-width: 92vw; overflow: hidden;
+  }
   .grid { grid-template-columns: 1fr; padding: 16px 16px 24px; }
   .kpi-strip, .sec-head, .tl-wrap, .sources { padding-left: 16px; padding-right: 16px; }
   .callout { margin-left: 16px; margin-right: 16px; }
