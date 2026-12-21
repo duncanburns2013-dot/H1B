@@ -95,7 +95,7 @@ OUTSOURCING_MA = [
     "DELOITTE", "CAPGEMINI", "LTIMINDTREE", "TECH MAHINDRA", "KFORCE", "COMPUNNEL",
     "MCKINSEY", "ERNST AND YOUNG", "KPMG", "PRICEWATERHOUSE", "MPHASIS", "SAPIENT",
     "COLLABERA", "MINDTREE", "SYNTEL", "PERSISTENT", "STAFFING", "TEK SYSTEMS",
-    "TEKSYSTEMS", "APEX SYSTEMS",
+    "TEKSYSTEMS", "APEX SYSTEMS", "BEACON HILL", "ELIASSEN",
 ]
 
 # Friendly display names. Anything not listed falls back to an automatic cleaner.
@@ -149,6 +149,8 @@ SHORT_EMPLOYER = {
     "WAYFAIR": "Wayfair LLC",
     "UMASS CHAN": "UMass Chan Medical",
     "UNIVERSITY OF MASSACHUSETTS CHAN": "UMass Chan Medical",
+    "CHILDREN'S HOSPITAL CORP": "Boston Children's Hospital",
+    "HUBSPOT": "HubSpot",
 }
 SHORT_NATIONAL = {
     "AMAZON COM SERVICES": "Amazon.com Services", "AMAZON.COM SERVICES": "Amazon.com Services",
@@ -161,6 +163,9 @@ SHORT_NATIONAL = {
     "DELOITTE": "Deloitte Consulting", "HCL AMERICA": "HCL America",
     "FIDELITY TECHNOLOGY": "Fidelity Tech (MA)", "ERNST AND YOUNG": "Ernst & Young",
     "LTIMINDTREE": "LTIMindtree", "NVIDIA": "NVIDIA", "WIPRO": "Wipro",
+    "AMAZON DEVELOPMENT CENTER": "Amazon Dev Center", "AMAZON WEB SERVICES": "Amazon Web Services",
+    "TT COMMERCE": "TT Commerce & Global Svcs", "COMPUNNEL": "Compunnel Software",
+    "GOLDMAN SACHS": "Goldman Sachs", "IBM": "IBM",
 }
 SHORT_UNIVERSITY = {
     "HARVARD UNIVERSITY": "Harvard University",

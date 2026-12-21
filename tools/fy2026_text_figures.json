@@ -730,9 +730,11 @@
    "STAFFING",
    "TEK SYSTEMS",
    "TEKSYSTEMS",
-   "APEX SYSTEMS"
+   "APEX SYSTEMS",
+   "BEACON HILL",
+   "ELIASSEN"
   ],
-  "bodyshop_pct": 2.5,
+  "bodyshop_pct": 2.6,
   "max_bodyshop_share_top15": [
    0.4,
    "Fragomen Del Rey"
