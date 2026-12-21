@@ -1,0 +1,892 @@
+{
+ "total": 19059,
+ "by_quarter": {
+  "Q1": 2765,
+  "Q2": 4072,
+  "Q3": 8328,
+  "Q4": 3894
+ },
+ "employers_raw_nunique": 4529,
+ "status_pct": {
+  "Certified - Withdrawn": 8.7,
+  "Certified": 89.1,
+  "Withdrawn": 1.6,
+  "Denied": 0.7
+ },
+ "median_wage": 125000,
+ "levels_pct": {
+  "I": 25.8,
+  "II": 35.4,
+  "III": 19.3,
+  "IV": 19.5
+ },
+ "levels_pct_national": {
+  "I": 19.1,
+  "II": 40.0,
+  "III": 20.1,
+  "IV": 20.7
+ },
+ "level_median_offered": {
+  "I": 86299,
+  "II": 115000,
+  "III": 140000,
+  "IV": 173100
+ },
+ "level_median_gap_offered_minus_pw": {
+  "I": 14307,
+  "II": 13918,
+  "III": 13509,
+  "IV": 21346
+ },
+ "soc_top": [
+  [
+   "Software Developers",
+   3750,
+   19.7
+  ],
+  [
+   "Data Scientists",
+   959,
+   5.0
+  ],
+  [
+   "Software QA Analysts/Testers",
+   593,
+   3.1
+  ],
+  [
+   "Medical Scientists",
+   553,
+   2.9
+  ],
+  [
+   "IT Project Managers",
+   485,
+   2.5
+  ],
+  [
+   "Biochemists & Biophysicists",
+   429,
+   2.3
+  ],
+  [
+   "Molecular & Cellular Biologists",
+   423,
+   2.2
+  ],
+  [
+   "Business Intelligence Analysts",
+   374,
+   2.0
+  ],
+  [
+   "Computer & IS Managers",
+   360,
+   1.9
+  ],
+  [
+   "Accountants & Auditors",
+   339,
+   1.8
+  ],
+  [
+   "Computer Systems Engineers",
+   320,
+   1.7
+  ],
+  [
+   "Operations Research Analysts",
+   316,
+   1.7
+  ],
+  [
+   "Computer Systems Analysts",
+   286,
+   1.5
+  ],
+  [
+   "Financial and Investment Analysts",
+   277,
+   1.5
+  ],
+  [
+   "Bioinformatics Scientists",
+   272,
+   1.4
+  ]
+ ],
+ "medsci_roles_pct": 7.4,
+ "cities": [
+  [
+   "Boston",
+   6606,
+   127470
+  ],
+  [
+   "Cambridge",
+   2151,
+   129000
+  ],
+  [
+   "Waltham",
+   804,
+   131892
+  ],
+  [
+   "Quincy",
+   450,
+   122970
+  ],
+  [
+   "Natick",
+   438,
+   131082
+  ],
+  [
+   "Burlington",
+   387,
+   143000
+  ],
+  [
+   "Worcester",
+   337,
+   93194
+  ],
+  [
+   "Framingham",
+   328,
+   125050
+  ],
+  [
+   "Marlborough",
+   299,
+   126357
+  ],
+  [
+   "Westborough",
+   275,
+   132200
+  ],
+  [
+   "Somerville",
+   253,
+   109242
+  ],
+  [
+   "North Reading",
+   249,
+   150600
+  ],
+  [
+   "Woburn",
+   208,
+   120000
+  ],
+  [
+   "Wilmington",
+   194,
+   133766
+  ],
+  [
+   "Andover",
+   173,
+   121909
+  ]
+ ],
+ "naics54_pct": 37.7,
+ "health_plus_edu_pct": 19.6,
+ "sw": {
+  "count": 3750,
+  "level_total": 3186,
+  "I_pct": 16.4,
+  "III_IV_pct": 43.7,
+  "II_plus_pct": 83.6
+ },
+ "bio": {
+  "total": 2676,
+  "pct": 14.0,
+  "top5": [
+   [
+    "CAMBRIDGE",
+    882
+   ],
+   [
+    "BOSTON",
+    739
+   ],
+   [
+    "WALTHAM",
+    209
+   ],
+   [
+    "WATERTOWN",
+    80
+   ],
+   [
+    "LEXINGTON",
+    71
+   ]
+  ],
+  "cam_bos_pct": 60.6
+ },
+ "acad": {
+  "top10": [
+   [
+    "HARVARD UNIVERSITY",
+    308
+   ],
+   [
+    "MASSACHUSETTS INSTITUTE OF TECHNOLOGY",
+    223
+   ],
+   [
+    "TRUSTEES OF BOSTON UNIVERSITY",
+    139
+   ],
+   [
+    "NORTHEASTERN UNIVERSITY",
+    114
+   ],
+   [
+    "UNIVERSITY OF MASSACHUSETTS CHAN MEDICAL SCHOOL",
+    104
+   ],
+   [
+    "UNIVERSITY OF MASSACHUSETTS AMHERST",
+    72
+   ],
+   [
+    "TUFTS UNIVERSITY",
+    64
+   ],
+   [
+    "BOSTON COLLEGE",
+    40
+   ],
+   [
+    "UNIVERSITY OF MASSACHUSETTS LOWELL",
+    34
+   ],
+   [
+    "BRANDEIS UNIVERSITY",
+    33
+   ]
+  ],
+  "top10_sum": 1131,
+  "I_II_pct": 88.5,
+  "all_I_II_pct": 61.2
+ },
+ "level1_hosp_univ_pct": 38.3,
+ "amazon": {
+  "certified": 350,
+  "roles": 69,
+  "median_role_avg": 159505,
+  "top_role": [
+   "Principal, Applied Scientist",
+   307500
+  ],
+  "sde": 210,
+  "sde_pct": 60.0,
+  "band_counts": [
+   14,
+   42,
+   74,
+   207,
+   13
+  ],
+  "js": [
+   {
+    "t": "Software Dev Engineer II",
+    "c": 72,
+    "a": 170219
+   },
+   {
+    "t": "Software Development Engineer II",
+    "c": 45,
+    "a": 163174
+   },
+   {
+    "t": "Software Dev Engineer I",
+    "c": 40,
+    "a": 130620
+   },
+   {
+    "t": "Applied Scientist II",
+    "c": 23,
+    "a": 177638
+   },
+   {
+    "t": "Software Development Engineer I",
+    "c": 19,
+    "a": 126830
+   },
+   {
+    "t": "Software Development Engineer III",
+    "c": 15,
+    "a": 183763
+   },
+   {
+    "t": "Software Dev Engineer III",
+    "c": 12,
+    "a": 196351
+   },
+   {
+    "t": "Solutions Architect III",
+    "c": 8,
+    "a": 177638
+   },
+   {
+    "t": "ML Data Associate III",
+    "c": 8,
+    "a": 77313
+   },
+   {
+    "t": "Program Manager II",
+    "c": 7,
+    "a": 113531
+   },
+   {
+    "t": "Professional Services II",
+    "c": 5,
+    "a": 151440
+   },
+   {
+    "t": "Financial Analyst III",
+    "c": 5,
+    "a": 116566
+   },
+   {
+    "t": "Data Engineer II",
+    "c": 4,
+    "a": 155975
+   },
+   {
+    "t": "Business Intel Engineer II",
+    "c": 4,
+    "a": 135375
+   },
+   {
+    "t": "Support Engineer III",
+    "c": 4,
+    "a": 103950
+   },
+   {
+    "t": "Applied Scientist III",
+    "c": 3,
+    "a": 232600
+   },
+   {
+    "t": "Front-End Engineer II",
+    "c": 3,
+    "a": 173233
+   },
+   {
+    "t": "Enterprise Act Engineer II",
+    "c": 3,
+    "a": 161219
+   },
+   {
+    "t": "Solutions Architect II",
+    "c": 3,
+    "a": 153173
+   },
+   {
+    "t": "Manager III, Software Development",
+    "c": 2,
+    "a": 206150
+   },
+   {
+    "t": "Member Of Technical Staff",
+    "c": 2,
+    "a": 204550
+   },
+   {
+    "t": "Data Scientist III",
+    "c": 2,
+    "a": 193150
+   },
+   {
+    "t": "Product Manager Technical III -External Services",
+    "c": 2,
+    "a": 177300
+   },
+   {
+    "t": "Front-End Engineer III",
+    "c": 2,
+    "a": 174700
+   },
+   {
+    "t": "Product Mgr III - Tech - Mba",
+    "c": 2,
+    "a": 172550
+   },
+   {
+    "t": "Pmt III - External Svcs",
+    "c": 2,
+    "a": 169101
+   },
+   {
+    "t": "Enterprise Act Engineer III",
+    "c": 2,
+    "a": 165750
+   },
+   {
+    "t": "Account Executive III, 67",
+    "c": 2,
+    "a": 165600
+   },
+   {
+    "t": "Technical Program Manager III",
+    "c": 2,
+    "a": 165500
+   },
+   {
+    "t": "Product Manager III - Technical",
+    "c": 2,
+    "a": 164214
+   },
+   {
+    "t": "Manager III, Privacy",
+    "c": 2,
+    "a": 159505
+   },
+   {
+    "t": "Tech Infra Program Manager II",
+    "c": 2,
+    "a": 154000
+   },
+   {
+    "t": "Principal Technical Program Manager",
+    "c": 2,
+    "a": 153042
+   },
+   {
+    "t": "Product Manager III",
+    "c": 2,
+    "a": 146900
+   },
+   {
+    "t": "Technical Program Manager II",
+    "c": 2,
+    "a": 134800
+   },
+   {
+    "t": "Business Intelligence Engineer II",
+    "c": 2,
+    "a": 118694
+   },
+   {
+    "t": "Principal, Applied Scientist",
+    "c": 1,
+    "a": 307500
+   },
+   {
+    "t": "Sr Manager, Software Dev",
+    "c": 1,
+    "a": 291081
+   },
+   {
+    "t": "Principal, Product Manager",
+    "c": 1,
+    "a": 230600
+   },
+   {
+    "t": "Senior Manager, Software Development",
+    "c": 1,
+    "a": 225400
+   },
+   {
+    "t": "Manager III, Software Dev",
+    "c": 1,
+    "a": 225000
+   },
+   {
+    "t": "Manager III, Solutions Architect",
+    "c": 1,
+    "a": 207646
+   },
+   {
+    "t": "Principal, Solutions Architect",
+    "c": 1,
+    "a": 187512
+   },
+   {
+    "t": "Database Engineer III",
+    "c": 1,
+    "a": 184700
+   },
+   {
+    "t": "Solution Architect II",
+    "c": 1,
+    "a": 184400
+   },
+   {
+    "t": "Technical Business Developer III",
+    "c": 1,
+    "a": 182000
+   },
+   {
+    "t": "Product Mgr III - Tech",
+    "c": 1,
+    "a": 175200
+   },
+   {
+    "t": "Security Engineer II",
+    "c": 1,
+    "a": 175000
+   },
+   {
+    "t": "Security Engineer I",
+    "c": 1,
+    "a": 167200
+   },
+   {
+    "t": "Manager II, Software Development",
+    "c": 1,
+    "a": 163800
+   },
+   {
+    "t": "Product Manager Technical III - External Services",
+    "c": 1,
+    "a": 157600
+   },
+   {
+    "t": "Data Engineer III",
+    "c": 1,
+    "a": 154600
+   },
+   {
+    "t": "Technical Infrastructure Program Manager II",
+    "c": 1,
+    "a": 154000
+   },
+   {
+    "t": "Economist III",
+    "c": 1,
+    "a": 151570
+   },
+   {
+    "t": "Product Mgr II - Tech",
+    "c": 1,
+    "a": 150400
+   },
+   {
+    "t": "Principal Spec Acct Exec 67",
+    "c": 1,
+    "a": 147056
+   },
+   {
+    "t": "Software Development Engineer II-Test",
+    "c": 1,
+    "a": 143700
+   },
+   {
+    "t": "Industrial Designer II",
+    "c": 1,
+    "a": 136200
+   },
+   {
+    "t": "Product Manager II - Technical",
+    "c": 1,
+    "a": 129200
+   },
+   {
+    "t": "Support Engineer I-External",
+    "c": 1,
+    "a": 118000
+   },
+   {
+    "t": "Business Intelligence Engineer I",
+    "c": 1,
+    "a": 116342
+   },
+   {
+    "t": "System Development Engineer I",
+    "c": 1,
+    "a": 109040
+   },
+   {
+    "t": "Supply Chain Manager II",
+    "c": 1,
+    "a": 104500
+   },
+   {
+    "t": "Operations Engineer II",
+    "c": 1,
+    "a": 97900
+   },
+   {
+    "t": "Manager I, ML Data Operations",
+    "c": 1,
+    "a": 93870
+   },
+   {
+    "t": "Data Engineer I",
+    "c": 1,
+    "a": 90230
+   },
+   {
+    "t": "Language Engineer I",
+    "c": 1,
+    "a": 90230
+   },
+   {
+    "t": "Functional Marketing II",
+    "c": 1,
+    "a": 80642
+   },
+   {
+    "t": "Agentic AI Teacher",
+    "c": 1,
+    "a": 73000
+   }
+  ],
+  "ge130_pct": 84.0
+ },
+ "firms": {
+  "agent_pct": 75.9,
+  "distinct": 891,
+  "top10_share_pct": 49.8,
+  "top15": [
+   [
+    "Berry Appleman & Leiden",
+    1869
+   ],
+   [
+    "Fragomen Del Rey",
+    1847
+   ],
+   [
+    "Ogletree Deakins",
+    692
+   ],
+   [
+    "Wolfsdorf / WR Immigration",
+    678
+   ],
+   [
+    "Corporate Immigration Partners",
+    526
+   ],
+   [
+    "Clark Lau",
+    347
+   ],
+   [
+    "Iandoli Desai & Cronin",
+    342
+   ],
+   [
+    "EY Law",
+    305
+   ],
+   [
+    "Jackson Lewis",
+    301
+   ],
+   [
+    "Erickson Immigration Group",
+    300
+   ],
+   [
+    "Mintz",
+    200
+   ],
+   [
+    "Zulkie Partners",
+    172
+   ],
+   [
+    "Duane Morris",
+    164
+   ],
+   [
+    "Green and Spiegel",
+    162
+   ],
+   [
+    "Hunton Andrews Kurth",
+    153
+   ]
+  ],
+  "bodyshop_list": [
+   "RANDSTAD",
+   "VIRTUSA",
+   "INFOSYS",
+   "TATA CONSULTANCY",
+   "COGNIZANT",
+   "WIPRO",
+   "HCL",
+   "CAPGEMINI",
+   "LTIMINDTREE",
+   "TECH MAHINDRA",
+   "KFORCE",
+   "COMPUNNEL",
+   "MPHASIS",
+   "COLLABERA",
+   "MINDTREE",
+   "SYNTEL",
+   "PERSISTENT",
+   "STAFFING",
+   "TEK SYSTEMS",
+   "TEKSYSTEMS",
+   "APEX SYSTEMS"
+  ],
+  "bodyshop_pct": 2.5,
+  "max_bodyshop_share_top15": [
+   0.4,
+   "Fragomen Del Rey"
+  ],
+  "h1b_dependent_pct": 12.0,
+  "top_clients": {
+   "Berry Appleman & Leiden": [
+    [
+     "The MathWorks, Inc.",
+     335
+    ],
+    [
+     "Vertex Pharmaceuticals Incorporated",
+     153
+    ],
+    [
+     "Fidelity Technology Group, LLC d/b/a Fidelity Investments",
+     102
+    ]
+   ],
+   "Fragomen Del Rey": [
+    [
+     "Staples, Inc.",
+     114
+    ],
+    [
+     "Beth Israel Deaconess Medical Center, Inc.",
+     87
+    ],
+    [
+     "NVIDIA Corporation",
+     66
+    ]
+   ],
+   "Ogletree Deakins": [
+    [
+     "Akamai Technologies, Inc.",
+     105
+    ],
+    [
+     "Bristol-Myers Squibb Company",
+     39
+    ],
+    [
+     "Alnylam US, Inc.",
+     35
+    ]
+   ],
+   "Wolfsdorf / WR Immigration": [
+    [
+     "State Street Bank and Trust Company",
+     281
+    ],
+    [
+     "InterSystems Corporation",
+     54
+    ],
+    [
+     "SS&C Technologies, Inc.",
+     53
+    ]
+   ],
+   "Corporate Immigration Partners": [
+    [
+     "SharkNinja Operating LLC",
+     46
+    ],
+    [
+     "Symbotic LLC",
+     42
+    ],
+    [
+     "AIR Worldwide Corporation",
+     40
+    ]
+   ],
+   "Clark Lau": [
+    [
+     "New England Center For Children, Inc.",
+     35
+    ],
+    [
+     "New England Center for Children, Inc.",
+     28
+    ],
+    [
+     "Boston Higashi School, Inc.",
+     24
+    ]
+   ]
+  }
+ },
+ "checks": {
+  "worcester_hosp_univ_pct": 48.7,
+  "worcester_top_employers": [
+   [
+    "University of Massachusetts Chan Medical School",
+    98
+   ],
+   [
+    "UMass Memorial Medical Group, Inc.",
+    25
+   ],
+   [
+    "Worcester Polytechnic Institute",
+    21
+   ],
+   [
+    "UMass Memorial Medical Center, Inc.",
+    11
+   ],
+   [
+    "NTT DATA Americas, Inc.",
+    10
+   ]
+  ],
+  "all_hosp_univ_pct": 18.4,
+  "amazon_under_100k": [
+   [
+    "Ml Data Associate Iii",
+    8,
+    77313
+   ],
+   [
+    "Functional Marketing Ii",
+    1,
+    80642
+   ],
+   [
+    "Agentic Ai Teacher",
+    1,
+    73000
+   ],
+   [
+    "Operations Engineer Ii",
+    1,
+    97900
+   ],
+   [
+    "Data Engineer I",
+    1,
+    90230
+   ],
+   [
+    "Manager I, Ml Data Operations",
+    1,
+    93870
+   ],
+   [
+    "Language Engineer I",
+    1,
+    90230
+   ]
+  ],
+  "self_filed_pct": 24.1
+ }
+}

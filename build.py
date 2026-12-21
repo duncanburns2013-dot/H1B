@@ -12,12 +12,15 @@ HOW TO USE
 1. Each quarter, download three files and put them in the `data/` folder
    next to this script:
 
-     data/LCA_Disclosure_Data_FYxxxx_Qx.xlsx   <- DOL FLAG quarterly LCA file
+     data/LCA_Disclosure_Data_FYxxxx_Qx.xlsx   <- DOL FLAG quarterly LCA files,
+                                                  EVERY quarter of the year so far
      data/Approvals_Receipts_MA.xlsx           <- USCIS Data Hub, MA filtered
      data/Approvals_Receipts_National.xlsx     <- USCIS Data Hub, national
 
-   Keep the DOL filename exactly as downloaded -- the fiscal year and
-   quarter are read from it (e.g. ..._FY2026_Q2.xlsx).
+   Keep the DOL filenames exactly as downloaded -- the fiscal year and
+   quarter are read from them (e.g. ..._FY2026_Q2.xlsx). Each DOL file holds
+   only its own quarter's decisions, so the deep-dive combines Q1..Qn of the
+   newest fiscal year present. A gap (e.g. Q1 and Q3 without Q2) stops the build.
 
 2. Run:   python build.py
 
@@ -258,7 +261,7 @@ def find_file(*patterns):
 
 def load_lca_ma(path):
     """Stream the DOL LCA workbook (large) and keep only MA-worksite rows."""
-    want = ["CASE_STATUS", "VISA_CLASS", "SOC_TITLE", "WORKSITE_CITY",
+    want = ["CASE_NUMBER", "CASE_STATUS", "VISA_CLASS", "SOC_TITLE", "WORKSITE_CITY",
             "WORKSITE_STATE", "NAICS_CODE", "EMPLOYER_NAME",
             "WAGE_RATE_OF_PAY_FROM", "WAGE_UNIT_OF_PAY", "PW_WAGE_LEVEL"]
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
@@ -340,16 +343,30 @@ def main():
     html = open(INDEX, encoding="utf-8").read()
     changed = []
 
-    lca_path = find_file("LCA_Disclosure_Data*.xls*", "LCA_Disclosure*.xls*")
+    # Every DOL quarter file of the newest fiscal year present, Q1 first.
+    lca_files = {}
+    for p in glob.glob(os.path.join(DATA_DIR, "LCA_Disclosure*.xls*")):
+        m = re.search(r"FY(\d{4})[_-]?Q([1-4])", os.path.basename(p), re.I)
+        if m:
+            lca_files.setdefault(m.group(1), {})[int(m.group(2))] = p
+    fy = max(lca_files) if lca_files else None
+    lca_paths = [lca_files[fy][k] for k in sorted(lca_files[fy])] if fy else []
+    if fy and sorted(lca_files[fy]) != list(range(1, len(lca_files[fy]) + 1)):
+        sys.exit("FY%s LCA quarters %s have a gap -- add the missing quarter(s) to data/"
+                 % (fy, sorted(lca_files[fy])))
+    q = len(lca_paths)
     ma_path = find_file("Approvals_Receipts_MA.xls*", "*_MA.xls*")
     nat_path = find_file("Approvals_Receipts_National.xls*", "*_National.xls*")
 
     # ---- DOL LCA  -> Massachusetts deep-dive (8 charts + KPIs) -------------
-    if lca_path:
-        log("Reading DOL LCA file: %s" % os.path.basename(lca_path))
-        m = re.search(r"FY(\d{4})[_-]?Q([1-4])", os.path.basename(lca_path), re.I)
-        fy, q = (m.group(1), m.group(2)) if m else (None, None)
-        df = load_lca_ma(lca_path)
+    if lca_paths:
+        parts = []
+        for p in lca_paths:
+            log("Reading DOL LCA file: %s" % os.path.basename(p))
+            parts.append(load_lca_ma(p))
+        df = pd.concat(parts, ignore_index=True)
+        if "CASE_NUMBER" in df:
+            df = df.drop_duplicates("CASE_NUMBER")  # quarters do not overlap; guard anyway
         total = len(df)
         log("  MA worksite LCAs: %d" % total)
 
@@ -433,7 +450,7 @@ def main():
 
         # KPIs / headline numbers
         med_all = median_int(df["ANN"])
-        uniq_emp = int(df["EMPLOYER_NAME"].nunique())
+        uniq_emp = int(df["EMPLOYER_NAME"].astype(str).str.strip().nunique())  # trailing spaces split names
         bio_pct = round(len(bio) / total * 100, 1)
         html = set_html_marker(html, "maLca", "{:,}".format(total))
         html = set_html_marker(html, "maMedWage", "${:,}".format(med_all))
@@ -441,13 +458,11 @@ def main():
         html = set_html_marker(html, "maBiotech", "{:,}".format(len(bio)))
         html = set_html_marker(html, "maBiotechLbl",
                                "LCAs ({}%)".format(bio_pct))
-        if fy and q:
-            # DOL quarterly LCA disclosure files are cumulative fiscal-year-to-
-            # date -- the "Q3" file holds every decision from Oct 1 through Jun
-            # 30, not just the Apr-Jun quarter -- so label the KPIs as YTD, not
-            # a single quarter, to avoid implying a false 3-month window.
-            html = set_html_marker(html, "maQuarter1", "FY%s YTD" % fy)
-            html = set_html_marker(html, "maQuarter2", "FY%s YTD" % fy[2:])
+        # Each DOL file holds one quarter (FY2026 Q3 = decisions 1 Apr-30 Jun 2026),
+        # so the label says whether all four are combined or only the year so far.
+        span = "" if q == 4 else " YTD"
+        html = set_html_marker(html, "maQuarter1", "FY%s%s" % (fy, span))
+        html = set_html_marker(html, "maQuarter2", "FY%s%s" % (fy[2:], span))
         changed.append("MA deep-dive: %d LCAs, median $%s, %d employers, "
                         "%d biotech" % (total, "{:,}".format(med_all),
                                         uniq_emp, len(bio)))

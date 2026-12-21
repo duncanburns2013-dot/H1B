@@ -26,7 +26,7 @@ Each quarter you download three files and rename them exactly like this:
 
 | File in `data/`                          | Where to get it |
 |-------------------------------------------|-----------------|
-| `LCA_Disclosure_Data_FY2026_Q2.xlsx`      | DOL FLAG site — Performance Data — quarterly **LCA Disclosure Data**. Keep the original filename; the script reads the fiscal year and quarter from it. |
+| `LCA_Disclosure_Data_FY2026_Q1.xlsx` … `_Q4.xlsx` | DOL FLAG site — Performance Data — quarterly **LCA Disclosure Data**. Keep **every** quarter of the current fiscal year: each DOL file holds only its own three months, and the script combines Q1 through the newest. Keep the original filenames; the script reads the fiscal year and quarter from them, and stops if a quarter is missing. When a new fiscal year starts, its files take over automatically. |
 | `Approvals_Receipts_MA.xlsx`              | USCIS H-1B Employer Data Hub — filter to **Massachusetts**, current fiscal year — Export to Excel. |
 | `Approvals_Receipts_National.xlsx`        | USCIS H-1B Employer Data Hub — **all states**, current fiscal year — Export to Excel. |
 
@@ -38,8 +38,12 @@ charts it has data for and leaves the rest unchanged.
 ## Option A — let GitHub do it (no software needed)
 
 1. On github.com, open your H1B repo and go into the `data/` folder.
-2. Click **Add file -> Upload files** and drop in the three files above
-   (replacing last quarter's files). Commit the change.
+2. Click **Add file -> Upload files** and drop in the files above
+   (add the new LCA quarter; replace the two USCIS files). Commit the change.
+
+   **Size limit:** GitHub's web upload takes files up to 25 MB, and git refuses
+   anything over 100 MB. The DOL LCA files run 60–125 MB (FY2026 Q3 is 122 MB),
+   so they cannot go through this route. Use Option B for the LCA files.
 3. That's it. The **Rebuild H-1B dashboard** workflow (under the
    **Actions** tab) runs automatically, regenerates `index.html`, and
    commits it. GitHub Pages redeploys a minute or two later.
